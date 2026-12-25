@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>绝区零 3.3 配队与邦布方案 · 2026-11-07</title>
+<style>
+:root{
+  --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --sub:#5b6675; --line:#e3e8ef;
+  --red:#b93b32; --blue:#2563a8; --teal:#137a6d; --amber:#a8680d; --purple:#6b45a8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;line-height:1.75;font-size:15px}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 22px 70px}
+header{border-bottom:3px solid var(--ink);padding-bottom:18px;margin-bottom:26px}
+h1{font-size:27px;margin:0 0 8px;letter-spacing:.5px}
+.meta{color:var(--sub);font-size:13px}
+h2{font-size:20px;margin:36px 0 14px;padding-left:12px;border-left:5px solid var(--blue)}
+h3{font-size:16px;margin:22px 0 10px}
+p{margin:9px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:18px 20px;margin:14px 0;box-shadow:0 1px 3px rgba(20,30,50,.04)}
+.hero{background:#fffdf8;border:2px solid #d9a54a;border-left:7px solid #c8891f}
+.hero .kicker{font-size:12px;letter-spacing:2px;color:var(--amber);font-weight:700;margin-bottom:6px}
+.hero .big{font-size:19px;font-weight:700;line-height:1.6;margin:8px 0}
+.team{border-left:6px solid var(--red)}
+.team.b2{border-left-color:var(--blue)}
+.team.b3{border-left-color:var(--teal)}
+.team.b4{border-left-color:var(--purple)}
+.team .ttl{font-size:17px;font-weight:700;margin-bottom:4px}
+.team .tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:20px;background:#eef2f7;color:var(--sub);margin-right:6px}
+.lineup{font-size:19px;font-weight:700;color:var(--red);margin:10px 0;letter-spacing:.5px}
+.b2 .lineup{color:var(--blue)}
+.b3 .lineup{color:var(--teal)}
+.b4 .lineup{color:var(--purple)}
+.bangboo{background:#f7f9fc;border:1px dashed #c9d4e2;border-radius:7px;padding:10px 14px;margin:10px 0;font-size:14.5px}
+.bangboo b{color:var(--teal)}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px;margin:12px 0}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#eef2f7;font-weight:700;color:#33404f}
+tr:nth-child(even) td{background:#fbfcfe}
+.small{font-size:13px;color:var(--sub)}
+.warn{background:#fff5f3;border:1px solid #f0c9c3;border-left:5px solid var(--red);padding:14px 18px;border-radius:7px;margin:16px 0}
+.note{background:#f2f8f7;border:1px solid #c8e2dd;border-left:5px solid var(--teal);padding:14px 18px;border-radius:7px;margin:16px 0}
+ol,ul{margin:8px 0 8px 22px;padding:0}
+li{margin:5px 0}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+details{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;color:var(--blue)}
+img.shot{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px;margin:10px 0}
+.pill{display:inline-block;padding:1px 8px;border-radius:4px;font-size:12px;font-weight:700}
+.ok{background:#e3f3ec;color:#12684f}
+.mid{background:#fff2d9;color:#8a5a06}
+.low{background:#f0eef7;color:#5a3f8c}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>绝区零 3.3 版本 · 配队与邦布配置方案</h1>
+  <div class="meta">依据：4 张角色列表截图（UID 已隐藏）｜版本 3.3「重返天空的旅程」（2026-10-21 上线，12-02 结束）｜编制日期 2026-11-07</div>
+  <div class="meta">攻略口径来源：米游社「绳网情报站」3.3/3.1 攻略合集、米游社作者 Asgater / 随风攻略、B 站角色攻略与官方前瞻、TapTap 3.3 强度榜与实战攻略、今日头条 3.3 异常强队汇总</div>
+</header>
+
+<div class="card hero">
+  <div class="kicker">关键结论 · 先看这里</div>
+  <div class="big">一队固定给「蕾米埃尔 + 菲欧妮 + 维琳娜」，邦布带「超极杰克」，次选「艾瑞儿」。</div>
+  <p>这是米游社绳网情报站在 <b>10.30 式舆防卫战</b> 与 <b>11.6 危局强袭战</b> 两期阵容推荐里都列为第一主力的组合，也是 3.3 版本上限最高的队伍。3.3 环境明显偏异常队，且增益集中在火属性异常与「异常暴击」，菲欧妮的异常暴击乘区能直接作用到蕾米埃尔的「耀变」上，属于机制层面的契合，不是简单的角色堆砌。</p>
+  <div class="big" style="font-size:17px">二队优先选不与一队抢人的物理击破队：叶瞬光 + 琉音 + 千夏，邦布「比克布利克」。</div>
+  <p>若这三人不齐，二队按池子情况在「电锋御队 / 常规直伤队 / 仪玄命破队」中择一。你池子里约 21 名 S 级已满 60 级，资源集中在主力，A 级基本停在 30–40 级，因此不建议为凑二队临时拉练 A 级。</p>
+</div>
+
+<h2>一、双队编成（式舆防卫战 / 危局强袭战直接抄）</h2>
+
+<div class="card team">
+  <div class="ttl">一队 · 三异常「丹菲维」体系</div>
+  <span class="tag">版本答案</span><span class="tag">异常暴击</span><span class="tag">火/风/流明</span>
+  <div class="lineup">蕾米埃尔 · 菲欧妮 · 维琳娜</div>
+  <div class="bangboo"><b>邦布首选：超极杰克（超级杰克）</b>　｜　次选：艾瑞儿　｜　通用兜底：咔嚓仔 / 巴特勒<br>
+  <span class="small">理由：超极杰克是 S 级火属性邦布，额外能力绑定「罗斯凯利法」阵营——维琳娜、蕾米埃尔、诺姆均属该阵营，触发乱流或连携技时全队回能，并提升邦布主动技伤害；精 1 即可用。艾瑞儿主打异常积蓄，是蕾米埃尔官方 Wiki 列出的首选邦布之一。</span></div>
+  <p><b>强度依据：</b>Prydwen 公开数据快照（10-25）显示蕾米埃尔出现在 73.8% 的式舆阵容、维琳娜 69.3%；菲欧妮上线首期危局使用率 30.2%，其中约 94% 的场次带维琳娜。米游社 3.3 攻略合集把该队同时列为 10.30 式舆与 11.6 危局的主力推荐。</p>
+  <p><b>缺人替换：</b>缺菲欧妮 → 柏妮思 / 简·杜 / 爱芮 / 普罗米娅 / 派派（蕾维体系「驾驶员」，按敌人弱点选）；缺蕾米埃尔 → 改走「菲欧妮 + 维琳娜 + 浮波柚叶」，邦布仍是超极杰克；<b>维琳娜基本不可替换</b>——她是乱流与风底的机制入口，没有她菲欧妮的暴击增益会大面积空转，仅能用浮波柚叶过渡且上限明显下降。</p>
+</div>
+
+<div class="card team b2">
+  <div class="ttl">二队 · 物理击破「叶瞬光」体系</div>
+  <span class="tag">不与一队抢人</span><span class="tag">失衡爆发</span>
+  <div class="lineup">叶瞬光 · 琉音 · 千夏</div>
+  <div class="bangboo"><b>邦布首选：比克布利克</b>　｜　次选：阿饭（精 3 以上）/ 咔嚓仔 / 气压布<br>
+  <span class="small">理由：比克布利克绑定琉音，提供大量失衡值，能更快把敌人打进失衡窗口；阿饭绑定千夏，回血+回能+加攻，泛用性高。强攻/击破体系优先选失衡或回能邦布，不要带属性积蓄邦布。</span></div>
+  <p><b>依据：</b>米游社 3.3 攻略合集 10.30 式舆阵容推荐「叶瞬光 琉音 千夏」（并注明第三间有物抗，建议放第二间）；11.6 危局推荐「叶瞬光 琉音 照」，可用「照」替换千夏。</p>
+</div>
+
+<div class="card team b3">
+  <div class="ttl">二队备选 A · 电锋御队</div>
+  <div class="lineup">克拉蕾 · 洛克茜 · 丽娜</div>
+  <div class="bangboo"><b>邦布：墨丘利 / 电击布（插头布）</b>　｜　次选：格列佛探员 / 咔嚓仔 / 巴特勒</div>
+  <p class="small">米游社 10.30 式舆与 11.6 危局连续两期推荐，且「克拉蕾这 BUFF 从出场到现在就没停过」。电队按电属性积蓄选邦布，墨丘利是 2.2 版本为席德/扳机加入的 S 邦布。</p>
+</div>
+
+<div class="card team b4">
+  <div class="ttl">二队备选 B · 常规直伤 / 命破 / 冰强攻</div>
+  <div class="lineup">佩洛伊斯 · 诺姆 · 耀嘉音</div>
+  <div class="bangboo"><b>邦布：超极杰克（诺姆属罗斯凯利法）</b>　｜　次选：气压布 / 共鸣布 / 咔嚓仔</div>
+  <p class="small">米游社 10.30 式舆推荐（两间均为常规直伤环境，第二间有以太抗性时改上希格莉德）。另两条同期可选路线：<b>仪玄 + 琉音 + 卢西娅</b>（命破，邦布狮耶 / 咔嚓仔；11.6 危局命破无增益，仅建议追 2 万分）、<b>希格莉德 + 洛克茜 + 耀嘉音</b>（冰强攻，邦布鲨牙布 / 企鹅布）。</p>
+</div>
+
+<h2>二、扩展队伍（按环境与持有情况取用）</h2>
+<table>
+<tr><th>队伍</th><th>成员</th><th>邦布（首选 / 备选）</th><th>适用与依据</th></tr>
+<tr><td>妄想天使</td><td>爱芮 + 南宫羽 + 千夏</td><td>阿饭 / 艾丝弥小姐 / 咔嚓仔</td><td>三人同阵营吃满异常触发收益，适合失衡时间长、失衡易伤高的敌人。今日头条《3.3 五大异常强队》</td></tr>
+<tr><td>冻结紊乱</td><td>星见雅 + 南宫羽 + 浮波柚叶</td><td>企鹅布 / 格列佛探员 / 咔嚓仔</td><td>柚叶提供增益、南宫羽延长失衡并打紊乱回豆，降低雅 3 蓄 1 大的难度。米游社 11.6 危局推荐；缺南宫羽可走旧版「雅 + 柚叶 + 苍角」</td></tr>
+<tr><td>物理王朝</td><td>爱丽丝 + 简·杜 + 浮波柚叶</td><td>左轮布 / 比克布利克</td><td>简让强击有概率暴击，爱丽丝的极性强击同样受益；简 2 影后提升明显。今日头条 3.3 汇总</td></tr>
+<tr><td>异放队</td><td>普罗米娅 + 薇薇安 + 浮波柚叶</td><td>罗宾 / 艾丝弥小姐 / 企鹅布</td><td>普罗米娅提升全队异放伤害，同时抬高薇薇安异放；罗宾绑定反舌鸟阵营</td></tr>
+<tr><td>电强攻</td><td>席德 + 希希芙 + 耀嘉音</td><td>墨丘利 / 电击布 / 咔嚓仔</td><td>米游社 3.3 式舆推荐，电强攻连续四期吃到增益；没有克拉蕾时可用诺姆补位</td></tr>
+<tr><td>冰弱强攻</td><td>雨果 + 莱特 + 莱卡恩</td><td>罗宾 / 鲨牙布 / 企鹅布</td><td>米游社 10.30 式舆针对冰弱环境的推荐</td></tr>
+<tr><td>蕾维过渡</td><td>蕾米埃尔 + 柏妮思 + 维琳娜</td><td>超极杰克 / 飙速布 / 艾瑞儿</td><td>无菲欧妮时最省事的驾驶员，柏妮思双喷快速堆火异常，为蕾米攒虚曜点</td></tr>
+</table>
+
+<h2>三、一队输出循环与养成门槛（决定能不能打出伤害）</h2>
+<div class="card">
+<ol>
+<li>开局蕾米埃尔打一套普攻入战 → <b>长按 E 切人</b>；屏幕闪白光即可提前切人合轴，不必等快速支援窗口弹出。</li>
+<li>菲欧妮入场铺火异常、开启全队异常暴击乘区；维琳娜长按强化特殊技打出风化 / 乱流并聚怪。</li>
+<li>菲欧妮再入场打灼烧与异放，把蕾米埃尔的虚曜点攒到 3 点。</li>
+<li>切蕾米埃尔：长按普攻 + 长 E 结算「耀变」；<b>终结技留给失衡期</b>那一轮爆发，非失衡期只用登场技与长按普攻。</li>
+<li>黄光招架优先切维琳娜 / 菲欧妮弹刀累积失衡值，红光由驾驶员触发闪反；重复 2–4 步。</li>
+</ol>
+<p><b>三个必须达标的面板，缺一个就明显亏模：</b></p>
+<ul>
+<li><b>菲欧妮：异常掌控 255</b> —— 60 级掌控音擎 30% + 6 号位掌控盘 30% + 法厄同之歌 2 件 8%，配合基底 152 可到 255.36，吃满 100% 异常暴击率；驱动盘固定 4 自由蓝调 + 2 法厄同之歌，4 号位异常精通、6 号位异常掌控。</li>
+<li><b>维琳娜：6 号位固定回能</b>，套装 4 呼啸沙龙 + 2 回能；专武「琳琅鎏心」是唯一带回能面板的异常音擎。</li>
+<li><b>蕾米埃尔：局外攻击力 4000</b>，4 谶羽之誓 + 2 自由蓝调/激素朋克，4 号位异常精通、5/6 号位攻击力；流明属性不需要异常掌控，5 号位不要带属性增伤盘。</li>
+</ul>
+</div>
+
+<h2>四、邦布速查表（你已拥有全部邦布，直接按队取用）</h2>
+<table>
+<tr><th>邦布</th><th>机制 / 绑定条件</th><th>适配队伍</th></tr>
+<tr><td><b>超极杰克</b></td><td>S 级火邦布；绑定罗斯凯利法阵营，触发乱流或连携时全队回能 + 主动技增伤，精 1 可用</td><td>丹菲维三异常、维琳娜体系、风队、诺姆队（本方案一队首选）</td></tr>
+<tr><td><b>艾瑞儿</b></td><td>异常积蓄向，加快属性异常覆盖</td><td>蕾米埃尔三异常队（官方 Wiki 首选之一）</td></tr>
+<tr><td><b>比克布利克</b></td><td>绑定琉音，需精 3 以上；提供大量失衡值</td><td>叶瞬光 / 琉音击破队、柚叶替代队</td></tr>
+<tr><td><b>阿饭</b></td><td>绑定千夏，需精 3 以上；回血 + 回能 + 加攻，泛用</td><td>叶瞬光、爱芮、妄想天使队</td></tr>
+<tr><td><b>艾丝弥小姐</b></td><td>绑定柚叶；1 星需 2 名怪啖屋、3 星只需 1 名；回血 + 回能</td><td>维琳娜 + 柚叶异常队</td></tr>
+<tr><td><b>狮耶</b></td><td>绑定云岿山；数值型，伤害 + 失衡，减 CD</td><td>仪玄 / 橘福福命破队</td></tr>
+<tr><td><b>罗宾</b></td><td>绑定反舌鸟（雨果 / 薇薇安），按前场职业发牌</td><td>雨果决算队、薇薇安以太异常队</td></tr>
+<tr><td><b>墨丘利</b></td><td>2.2 版本邦布，电属性向</td><td>席德 / 扳机 / 克拉蕾电队</td></tr>
+<tr><td>电击布 / 插头布 / 格列佛探员</td><td>电属性异常积蓄</td><td>电异常队（格莉丝 / 安东 / 雅+柳）</td></tr>
+<tr><td>飙速布</td><td>火属性伤害 + 灼烧积蓄</td><td>11 号 / 珂蕾妲 / 柏妮思火队</td></tr>
+<tr><td>鲨牙布 / 企鹅布</td><td>冰属性异常积蓄与冻结</td><td>艾莲 + 莱卡恩、希格莉德冰强攻、普罗米娅</td></tr>
+<tr><td>恶魔布 / 共鸣布</td><td>以太积蓄，共鸣布附聚怪</td><td>朱鸢以太队、佩洛伊斯队</td></tr>
+<tr><td>左轮布</td><td>物理伤害加成 + 强击积蓄</td><td>简 / 猫又 / 爱丽丝物理队</td></tr>
+<tr><td><b>咔嚓仔</b></td><td>闪避反击 / 快速支援后全队增伤；通用性最强</td><td>任意队伍兜底</td></tr>
+<tr><td><b>巴特勒 / 气压布</b></td><td>回能；气压布在队内有支援角色时可给后场 100% 回能</td><td>缺能量循环的任意队伍</td></tr>
+</table>
+
+<div class="warn">
+<b>一处常见误读，务必注意：</b>米游社 3.3 攻略合集在「危局强袭战 - 11.6」阵容末尾出现的「灼曜」「锋蚀」「岚劫」「炽陨」「极韵」，是<b>当期关卡增益 / 作战 BUFF 名</b>，不是邦布。例如「炽陨」提供异常精通与属性异常伤害加成。不要按这些名字去邦布列表里找。
+</div>
+
+<h2>五、你的角色池核对（按截图网格编号）</h2>
+<p>截图按等级降序排列：图 1–2 主体为约 21 名已满 60 级的 S 级代理人，图 3 起出现 51 / 50 / 43 / 40 / 30 级角色，图 4 末尾有 2 个等级 1 的锁定头像。资源高度集中在 S 级主力，A 级基本未练，这正是二队不宜临时拉 A 级的原因。</p>
+<div class="grid">
+<div class="card"><h3>高置信识别</h3><ul>
+<li><b>蕾米埃尔</b>（图 1 A1，绿框选中）｜S / 60 / 流明·异常 —— 左下角色名框可直接确认，是本方案一队核心</li>
+<li><b>菲欧妮</b>（图 3 C1，橙红发 + 黑色眼罩）｜S / 51 / 火·异常 —— 3.3 上半新角色，刚获取未练满，符合 51 级</li>
+<li><b>维琳娜</b>（图 1 C1，银白长发紫眼）｜S / 60 / 风·异常</li>
+<li><b>星见雅</b>（图 1 B3，深蓝长发紫眼）｜S / 60 / 烈霜·异常</li>
+<li><b>月城柳</b>（图 2 A3 一带，粉发戴眼镜）｜S / 60 / 电·异常</li>
+<li><b>猫宫又奈</b>（图 3 A2，黑发双马尾 + 铃铛猫耳）｜S / 51 / 物理</li>
+<li><b>本·比格</b>（图 4 A4，棕熊脸）｜A / 30 / 火·防护；<b>潘引壶</b>（图 4 C1，熊猫 + 红墨镜）｜A / 30</li>
+</ul></div>
+<div class="card"><h3>待你核对的部分</h3><p>3.x 新角色头像相似度较高，以下按「发色 + 属性图标 + 等级 + 版本强度榜」推断，不作为确定结论：</p><ul>
+<li>图 1 B1 金发红眼（S/60/电）→ 疑似克拉蕾或洛克茜</li>
+<li>图 2 C3 金发红色护目镜遮眼（S/60/电）→ 疑似扳机</li>
+<li>图 1 C2 粉发蓝眼 wink（S/60/以太）→ 疑似耀嘉音或浮波柚叶</li>
+<li>图 3 B1 粉发绿眼比 V（以太）→ 疑似爱芮；图 3 C4 白发金眼（电）→ 疑似浅羽悠真</li>
+<li>图 2 C2 / 图 1 C4 等黑发角色 → 疑似朱鸢、希希芙、爱芮、普罗米娅等，需点选确认</li>
+</ul>
+<p class="small">核对方式：下面的编号图与你的截图一一对应；游戏内 3.3 新增「代理人攻略 → Fairy 推荐配队」，可读取你实际 BOX 生成专属配队并一键应用预备编队，用它交叉验证最省事。</p></div>
+</div>
+
+<details open><summary>截图 1（编号图，点击折叠）</summary><div class="shot-placeholder">（示例截图已移除：原图为游戏角色列表截图，版权归米哈游所有）</div>
+</details>
+<details><summary>截图 2（编号图）</summary><div class="shot-placeholder">（示例截图已移除：原图为游戏角色列表截图，版权归米哈游所有）</div>
+</details>
+<details><summary>截图 3（编号图）</summary><div class="shot-placeholder">（示例截图已移除：原图为游戏角色列表截图，版权归米哈游所有）</div>
+</details>
+<details><summary>截图 4（编号图）</summary><div class="shot-placeholder">（示例截图已移除：原图为游戏角色列表截图，版权归米哈游所有）</div>
+</details>
+
+<h2>六、攻略来源与检索说明</h2>
+<table>
+<tr><th>来源</th><th>取到的口径</th></tr>
+<tr><td><a href="https://baike.mihoyo.com/zzz/wiki/content/2281/detail" target="_blank">米游社·绳网情报站《3.3 版本攻略合集》</a></td><td>10.30 式舆、11.6 危局双期阵容推荐；菲欧妮 / 维琳娜配队、驱动盘与音擎</td></tr>
+<tr><td><a href="https://baike.mihoyo.com/zzz/wiki/content/2060/detail" target="_blank">米游社 Wiki《蕾米埃尔养成前瞻》</a>、<a href="https://baike.mihoyo.com/zzz/wiki/content/2124/detail" target="_blank">《3.1 版本攻略合集》</a></td><td>蕾米埃尔被动必须三异常、推荐配队与邦布（艾瑞儿 / 格列佛探员 / 左轮布 / 企鹅布）</td></tr>
+<tr><td>米游社作者 Asgater《蕾米埃尔全面解析》、随风《3.3 维琳娜复刻重制版攻略》（微信公众号长图）</td><td>丹维体系六种驾驶员、输出轴、邦布组合（超极杰克 / 艾瑞儿 / 艾丝弥小姐 / 阿饭 / 左轮布）</td></tr>
+<tr><td><a href="https://www.taptap.cn/moment/832784257767178960" target="_blank">TapTap 3.1 二周年实战攻略</a>、3.3 综合强度榜</td><td>四套版本答案体系、T0/T0.5 角色分布、邦布练度优先级</td></tr>
+<tr><td><a href="https://www.toutiao.com/article/7701603203766338088" target="_blank">今日头条《3.3 五大异常强队》</a></td><td>妄想天使、雅南柚、普薇异放、物理王朝等扩展队</td></tr>
+<tr><td><a href="https://bilibili.com/video/BV1ZHAmzWES2" target="_blank">B 站《爱芮全面攻略》</a>、<a href="https://bilibili.com/video/BV1ndQHYiEr7/" target="_blank">《波可娜毕业攻略》</a>、B 站官方 3.3 前瞻直播</td><td>角色机制、配装与邦布口径；前瞻确认菲欧妮（火·异常）、维琳娜（风·异常）、赛维里安（风·强攻）、诺姆（火·击破）</td></tr>
+<tr><td><a href="https://zzz.mihoyo.com/news/166989" target="_blank">官网 3.3 更新公告</a></td><td>版本时间、新角色属性、新增「代理人攻略 / Fairy 推荐配队」功能</td></tr>
+</table>
+<div class="note">
+<b>关于抖音：</b>本次公开检索未能取得可直接引用、可核验的抖音攻略条目，因此方案没有采信任何抖音口径。若需要短视频侧验证，建议在抖音内搜索「3.3 丹菲维」「菲欧妮 配队」「超极杰克」，重点看实战轴是否与上文第 3 节一致。<br>
+<b>关于 B 站：</b>可检索到角色毕业攻略与官方前瞻，但 3.3 当期成体系的一图流配队多由米游社作者产出并被各站转载，因此本方案以米游社口径为主、B 站内容为辅。
+</div>
+
+<div class="warn">
+<b>时间相关提醒：</b>3.3 上半卡池（菲欧妮 / 维琳娜）于 2026-11-11 11:59 结束，下半为赛维里安 / 诺姆；3.3 版本 12-02 结束。若你缺菲欧妮或维琳娜，这是本版本内补齐一队的最后窗口。另：区域巡防双倍 11.4–11.9，问题修复补偿菲林需在 11-20 23:59 前领取。
+</div>
+
+<footer>
+本方案由 4 张游戏截图 + 3.3 版本公开攻略整理而成。角色名识别基于头像、属性图标与等级标注，标注「待核对」处请在游戏内点选确认；配队与邦布结论均给出可替换路径，单个角色认错不影响整体可用性。
+</footer>
+
+</div>
+</body>
+</html>
